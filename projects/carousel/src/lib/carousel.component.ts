@@ -94,7 +94,7 @@ export class CarouselComponent implements AfterViewInit {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
-  ngAfterViewInit() {
+ngAfterViewInit() {
     if (!this.isBrowser) return;
 
     const carouselContainer = this.carouselContainer.nativeElement;
@@ -105,33 +105,39 @@ export class CarouselComponent implements AfterViewInit {
       const view = this.carouselViewContainer.createEmbeddedView(
         this.carouselTemplateRef,
       );
+      // Explicitly trigger change detection on the embedded view so that
+      // Angular control flow blocks (@for, @if) render their nodes into the
+      // DOM before the carousel measures them.
       view.detectChanges();
     }
 
-    new Validation(
-      carouselContainer,
-      this.slideWidth(),
-      this.slideMaxWidth(),
-      this.gapBetweenSlides(),
-      this.slideToScroll(),
-      this.carouselViewContainer,
-      this.carouselTemplateRef,
-    );
-
-    this.carousel = new Carousel(
-      carouselContainer,
-      this.maxWidthCarousel(),
-      this.slideToShow(),
-      this.slideWidth(),
-      this.slideMaxWidth(),
-      this.gapBetweenSlides(),
-      this.responsive(),
-      this.infinite(),
-    );
-
-    this.instantiateSlider();
-    this.listeners();
-    this.cd.detectChanges();
+    // Defer DOM measurement to a microtask (Promise.resolve) so that Angular's
+    // control flow directives (@for, @if, *ngFor) have fully flushed their rendered
+    // nodes into the DOM before Validation and Carousel query for slide elements.
+    Promise.resolve().then(() => {
+      new Validation(
+        carouselContainer,
+        this.slideWidth(),
+        this.slideMaxWidth(),
+        this.gapBetweenSlides(),
+        this.slideToScroll(),
+        this.carouselViewContainer,
+        this.carouselTemplateRef,
+      );
+      this.carousel = new Carousel(
+        carouselContainer,
+        this.maxWidthCarousel(),
+        this.slideToShow(),
+        this.slideWidth(),
+        this.slideMaxWidth(),
+        this.gapBetweenSlides(),
+        this.responsive(),
+        this.infinite(),
+      );
+      this.instantiateSlider();
+      this.listeners();
+      this.cd.detectChanges();
+    });
   }
 
   instantiateSlider() {
