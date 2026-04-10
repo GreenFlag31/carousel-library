@@ -94,7 +94,7 @@ export class CarouselComponent implements AfterViewInit {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
-ngAfterViewInit() {
+  ngAfterViewInit() {
     if (!this.isBrowser) return;
 
     const carouselContainer = this.carouselContainer.nativeElement;
@@ -105,9 +105,6 @@ ngAfterViewInit() {
       const view = this.carouselViewContainer.createEmbeddedView(
         this.carouselTemplateRef,
       );
-      // Explicitly trigger change detection on the embedded view so that
-      // Angular control flow blocks (@for, @if) render their nodes into the
-      // DOM before the carousel measures them.
       view.detectChanges();
     }
 
