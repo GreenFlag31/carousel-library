@@ -2,11 +2,9 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
-      "carousel": [
-        "dist/carousel"
-      ]
+      "carousel": ["./dist/carousel"],
+      "projects/*": ["./projects/*"]
     },
     "outDir": "./dist/out-tsc",
     "esModuleInterop": true,

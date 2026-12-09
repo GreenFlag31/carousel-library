@@ -1,4 +1,9 @@
-import { AfterViewInit, Component, ViewEncapsulation } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ViewEncapsulation,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { CarouselComponent } from 'projects/carousel/src/public-api';
 
 interface Colors {
@@ -6,11 +11,11 @@ interface Colors {
 }
 
 @Component({
-    selector: 'app-testing',
-    templateUrl: './testing.component.html',
-    styleUrls: ['./testing.component.css'],
-    imports: [CarouselComponent],
-    encapsulation: ViewEncapsulation.None
+  selector: 'app-testing',
+  templateUrl: './testing.component.html',
+  styleUrls: ['./testing.component.css'],
+  imports: [CarouselComponent],
+  encapsulation: ViewEncapsulation.None,
 })
 export class TestingComponent implements AfterViewInit {
   colorPalette: Colors = {
@@ -22,7 +27,7 @@ export class TestingComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     const thirdCarousel = document.querySelector(
-      '.third-carousel'
+      '.third-carousel',
     ) as HTMLDivElement;
     thirdCarousel.addEventListener('slideChange', (data: CustomEventInit) => {
       const slide = data.detail;
@@ -32,13 +37,13 @@ export class TestingComponent implements AfterViewInit {
 
   changeColorArrowsAndBullets(slide: number, color: string) {
     const btn = document.querySelector(
-      '.third-carousel .btn-container'
+      '.third-carousel .btn-container',
     ) as HTMLDivElement;
     (btn.querySelector('.prev') as HTMLDivElement).style.background = color;
     (btn.querySelector('.next') as HTMLDivElement).style.background = color;
 
     const bullets = document.querySelectorAll(
-      '.third-carousel .bullets-container .bullet'
+      '.third-carousel .bullets-container .bullet',
     ) as NodeListOf<HTMLButtonElement>;
     for (const bullet of bullets) {
       bullet.style.background = '#dbdada';
