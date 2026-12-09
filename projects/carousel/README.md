@@ -6,7 +6,7 @@ ngx-carousel-ease is a versatile Angular library providing a feature-rich, simpl
 
 This library is signal based, compatible with a zoneless Angular application, and RxJs free (_available from @0.1.9_).
 
-Support Angular version starts at v17.
+Version `0.3.0` requires Angular 22. For Angular 17 through 21, use the corresponding release in the installation table.
 
 # Demo
 
@@ -14,13 +14,14 @@ Live demonstration of the ngx-carousel-ease library [here](https://greenflag31.g
 
 # Installation
 
-| Version | Command                       | Description                                                                                         |
-| ------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| V17     | npm i ngx-carousel-ease@0.1.4 | Install the V17 compatible version.                                                                 |
-| V18     | npm i ngx-carousel-ease@0.1.6 | Install the V18 compatible version. This version is compatible with a zoneless Angular application. |
-| V19     | npm i ngx-carousel-ease@0.2.0 | Install the V19 compatible version. This version is RxJS-free.                                      |
-| V20     | npm i ngx-carousel-ease@0.2.1 | Install the V20 compatible version                                                                  |
-| V21     | npm i ngx-carousel-ease       | Install the V21 compatible version                                                                  |
+| Angular version | Command                         | Notes                                     |
+| --------------- | ------------------------------- | ----------------------------------------- |
+| 17              | `npm i ngx-carousel-ease@0.1.4` |                                           |
+| 18              | `npm i ngx-carousel-ease@0.1.6` | Supports zoneless Angular applications.   |
+| 19              | `npm i ngx-carousel-ease@0.2.0` | RxJS-free.                                |
+| 20              | `npm i ngx-carousel-ease@0.2.1` |                                           |
+| 21              | `npm i ngx-carousel-ease@0.2.3` |                                           |
+| 22              | `npm i ngx-carousel-ease@0.3.0` |                                           |
 
 Then, add the `CarouselComponent` in the imports array of the hosting component (if standalone) or to your `appModule`.
 Finally, add your cards content within the `<carousel></carousel>` selector in the hosting component. Each of your card should contain the class `carousel-slide`.
@@ -185,6 +186,8 @@ Version 0.2.1: Angular 20 support.
 Version 0.2.2: Angular 21 support.
 
 Version 0.2.3: Fixing view not refreshed after `createEmbeddedView`.
+
+Version 0.3.0 adds Angular 22 support.
 
 # Report a Bug
 
