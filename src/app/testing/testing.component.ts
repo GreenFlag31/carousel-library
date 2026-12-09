@@ -1,9 +1,4 @@
-import {
-  AfterViewInit,
-  Component,
-  ViewEncapsulation,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { AfterViewInit, Component, ViewEncapsulation } from '@angular/core';
 import { CarouselComponent } from 'projects/carousel/src/public-api';
 
 interface Colors {
